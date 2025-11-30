@@ -304,4 +304,4 @@ This bot is for educational purposes only. Please respect Instagram's Terms of S
 
 ---
 
-Made by the IG Monitor Team
+Made by Vaibhav(7ttp)
