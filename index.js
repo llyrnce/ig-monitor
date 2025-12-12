@@ -1,3 +1,32 @@
+process.on('unhandledRejection', (reason) => {
+  const msg = (reason && reason.message) ? reason.message : String(reason);
+
+  // Ignore network timeouts
+  if (msg.includes('Connect Timeout Error') || msg.includes('UND_ERR_CONNECT_TIMEOUT')) {
+    console.log('[⚠️ NETWORK ISSUE] Temporary timeout. Retrying without crash.');
+    return;
+  }
+
+  console.error('[UNHANDLED REJECTION]', msg);
+});
+
+process.on('unhandledRejection', (reason) => {
+  const msg = (reason && reason.message) ? reason.message : String(reason);
+
+  if (msg.includes('Connect Timeout Error') || msg.includes('UND_ERR_CONNECT_TIMEOUT')) {
+    console.log('[⚠️ NETWORK ISSUE] Temporary timeout. Retrying automatically.');
+    return; // DO NOT CRASH THE BOT
+  }
+
+  console.error('[UNHANDLED REJECTION]', msg);
+});process.on('unhandledRejection', (reason, p) => {
+  console.error('UNHANDLED REJECTION', reason && reason.stack ? reason.stack : reason);
+  process.exit(1);
+});
+process.on('uncaughtException', (err) => {
+  console.error('UNCAUGHT EXCEPTION', err && err.stack ? err.stack : err);
+  process.exit(1);
+});
 const { Client, GatewayIntentBits, EmbedBuilder } = require('discord.js');
 require('dotenv').config();
 
